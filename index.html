@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danya 3D Print | Курск</title>
+    <style>
+        :root {
+            --bg: #0a0a1a;
+            --glass: rgba(20, 20, 40, 0.6);
+            --border: rgba(255, 255, 255, 0.15);
+            --accent: #00aaff;
+            --gold: #ffaa00;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at 30% 10%, #1a1a3a, var(--bg));
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .main-container {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00aaff, #00ccff);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            font-weight: bold;
+            box-shadow: 0 15px 35px rgba(0, 150, 255, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00aaff, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            letter-spacing: 2px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 150, 255, 0.4);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--gold);
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 170, 0, 0.3);
+        }
+
+        .info {
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05em;
+            margin-bottom: 25px;
+        }
+
+        .info strong {
+            color: #00ccff;
+        }
+
+        .price-tag {
+            background: rgba(0, 200, 255, 0.15);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            border-radius: 20px;
+            padding: 15px 25px;
+            margin: 20px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #00ccff;
+            text-align: center;
+        }
+
+        .btn {
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.05em;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            box-shadow: 0 15px 35px rgba(0, 150, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            font-size: 3em;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 600px) {
+            .main-container { padding: 25px 20px; }
+            h1 { font-size: 2.2em; }
+            .tab-btn { padding: 10px 18px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="avatar">D</div>
+        <h1>DANYA 3D PRINT</h1>
+        <p class="subtitle">3D-печать игрушек | Курск</p>
+
+        <!-- ВКЛАДКИ -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('home')">🏠 Главная</button>
+            <button class="tab-btn" onclick="switchTab('about')">👦 Обо мне</button>
+            <button class="tab-btn" onclick="switchTab('services')">🖨️ Услуги</button>
+            <button class="tab-btn" onclick="switchTab('gallery')">🖼️ Галерея</button>
+            <button class="tab-btn" onclick="switchTab('contact')">📞 Связь</button>
+        </div>
+
+        <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
+        <div id="tab-home" class="tab-content active">
+            <h2>Привет! Я печатаю 3D-игрушки!</h2>
+            <p class="info">
+                Добро пожаловать на мой сайт! Меня зовут <strong>Даня</strong>, и я создаю крутые 3D-игрушки на заказ. 
+                Хочешь фигурку любимого персонажа? Брелок? Подставку для телефона? Я напечатаю <strong>всё что угодно</strong>!
+            </p>
+            <p class="info">
+                Работаю быстро, качественно и недорого. Пластик прочный и безопасный. 
+                Доставка по Курску — лично в руки или самовывоз.
+            </p>
+            <div class="price-tag">
+                💰 200 рублей за услугу<br>
+                <span style="font-size: 0.7em; color: rgba(255,255,255,0.6);">(цена зависит от количества граммов)</span>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: ОБО МНЕ -->
+        <div id="tab-about" class="tab-content">
+            <h2>Обо мне</h2>
+            <p class="info">
+                Привет! Меня зовут <strong>Даня</strong>, мне <strong>12 лет</strong>. 
+                Я живу в городе <strong>Курск</strong> и учусь в <strong>МБОУ СОШ имени Горишнего</strong> (школа №1).
+            </p>
+            <p class="info">
+                У меня есть 3D-принтер, и я очень люблю печатать разные штуки. 
+                Начал я недавно, но уже напечатал десятки фигурок, игрушек и полезных вещей. 
+                Моя цель — делать людей счастливыми с помощью 3D-печати!
+            </p>
+            <p class="info">
+                Я самоучка: сам разобрался в настройках принтера, видах пластика и моделировании. 
+                Если тебе нужно что-то напечатать — просто напиши мне, и мы всё обсудим.
+            </p>
+        </div>
+
+        <!-- ВКЛАДКА 3: УСЛУГИ -->
+        <div id="tab-services" class="tab-content">
+            <h2>Что я печатаю</h2>
+            <p class="info">
+                Я могу напечатать для тебя <strong>всё что угодно</strong>:
+            </p>
+            <ul class="info">
+                <li>🎮 <strong>Персонажей из игр:</strong> Minecraft, Brawl Stars, Among Us и других.</li>
+                <li>🔑 <strong>Брелоки и ключницы:</strong> с твоим именем или любой надписью.</li>
+                <li>🎁 <strong>Подарки и сувениры:</strong> на день рождения, праздник или просто так.</li>
+                <li>🛠️ <strong>Запчасти и детали:</strong> если что-то сломалось — я напечатаю замену.</li>
+                <li>🧸 <strong>Игрушки:</strong> животные, машинки, роботы — что захочешь.</li>
+            </ul>
+            <div class="price-tag">
+                💰 200 рублей за услугу<br>
+                <span style="font-size: 0.7em; color: rgba(255,255,255,0.6);">(цена зависит от количества граммов пластика)</span>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 4: ГАЛЕРЕЯ -->
+        <div id="tab-gallery" class="tab-content">
+            <h2>Мои работы</h2>
+            <p class="info" style="text-align:center;">Вот что я уже напечатал:</p>
+            <div class="gallery">
+                <div class="gallery-item">🦊</div>
+                <div class="gallery-item">🤖</div>
+                <div class="gallery-item">🚗</div>
+                <div class="gallery-item">🐉</div>
+                <div class="gallery-item">💀</div>
+                <div class="gallery-item">🎮</div>
+            </div>
+            <p class="info" style="text-align:center; margin-top:20px;">Это примеры. Печатаю любые фигурки по твоему желанию!</p>
+        </div>
+
+        <!-- ВКЛАДКА 5: СВЯЗЬ -->
+        <div id="tab-contact" class="tab-content">
+            <h2>Связь со мной</h2>
+            <p class="info">Напиши или позвони мне, и мы обсудим твой заказ:</p>
+            <div class="contact-links">
+                <a href="tel:+79513135409" class="btn">📞 +7 (951) 313-54-09</a>
+                <a href="https://wa.me/79513135409" class="btn btn-outline" target="_blank">💬 WhatsApp</a>
+                <a href="https://t.me/+79513135409" class="btn btn-outline" target="_blank">📧 Telegram</a>
+            </div>
+        </div>
+
+        <p class="footer-text">© 2026 Danya 3D Print. Город Курск. Школа №1 им. Горишнего.</p>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
